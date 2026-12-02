@@ -56,10 +56,10 @@ PLMNs, storage class, NodePorts and Ingress host in its values files.
 
 | | Core | For | Guide |
 |---|---|---|---|
-| The Open5GS demo | Open5GS | Trying TEP end to end on an empty cluster: one Helm release with Open5GS, its UPF, the EM, its helpers and all seven CAMARA APIs | [Deploying the demo](deploy-demo.md#open5gs-on-kubernetes) |
-| The free5GC demo | free5GC | Trying TEP end to end on one VM with a real gNB: Docker Compose with free5GC, the EM and the three CAMARA APIs free5GC supports | [Deploying the demo](deploy-demo.md#free5gc-on-a-vm) |
-| Next to an existing core | Open5GS | An Open5GS you already run: the EM, its helpers and the CAMARA APIs, each from its own chart | [Adding TEP to an existing Open5GS](deploy-existing-open5gs.md) |
-| Next to an existing core | free5GC | A free5GC on Kubernetes, e.g. from free5gc-helm: the EM's chart, and the camara chart with three APIs | [free5GC implementation](free5gc.md#deployment) |
+| The Open5GS demo | Open5GS | Trying TEP end to end on an empty cluster: one Helm release with Open5GS, its UPF, the EM, its helpers and all seven CAMARA APIs | [Deploying the Open5GS demo](deploy-demo-open5gs.md) |
+| The free5GC demo | free5GC | Trying TEP end to end on one VM with a real gNB: Docker Compose with free5GC, the EM and the three CAMARA APIs free5GC supports | [Deploying the free5GC demo](deploy-demo-free5gc.md) |
+| Next to an existing core | Open5GS | An Open5GS you already run: the EM, its helpers and the CAMARA APIs, each from its own chart | [Adding to an existing Open5GS](deploy-existing-open5gs.md) |
+| Next to an existing core | free5GC | A free5GC you already run, on Kubernetes or with Docker Compose: the EM and three CAMARA APIs | [Adding to an existing free5GC](deploy-existing-free5gc.md) |
 
 Only enable the CAMARA APIs the core's element manager can serve. The others would answer `503 UNAVAILABLE`.
 Each core's specifics are on its page: [Open5GS](open5gs.md#deployment), [free5GC](free5gc.md#deployment).

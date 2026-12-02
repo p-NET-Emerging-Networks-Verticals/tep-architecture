@@ -104,14 +104,14 @@ in 5G standalone (SA) mode:
 
 There are two ways to run TEP on Open5GS:
 
-- **The demo**, [open5gs-core-camara](deploy-demo.md): one release with the Open5GS core
+- **The demo**, [open5gs-core-camara](deploy-demo-open5gs.md): one release with the Open5GS core
   (AMF, AUSF, BSF, NRF, NSSF, PCF, SCP, SMF, UDM, UDR, WebUI, MongoDB), its UPF, open5gs-em,
   open5gs-swap-events and the CAMARA APIs, wired by release name. It keeps one list of quality
   profiles (`global.qualityProfiles`): open5gs-em serves it, and the PCF's `qos_profiles` is
   rendered from it.
 - **An existing Open5GS** (2.8.0 or later): open5gs-em, open5gs-swap-events and the CAMARA APIs
   are installed next to it, from their own charts. See
-  [Adding TEP to an existing Open5GS](deploy-existing-open5gs.md).
+  [Adding to an existing Open5GS](deploy-existing-open5gs.md).
 
 ```mermaid
 flowchart TB

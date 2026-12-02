@@ -105,10 +105,12 @@ To add a core, see [Adding another core](docs/element-managers.md#adding-another
 
 ## Deploying
 
-| Guide | For |
-|---|---|
-| [Deploying the demo](docs/deploy-demo.md) | Trying TEP end to end: Open5GS, TEP and all seven CAMARA APIs as one Helm release on Kubernetes, or free5GC, TEP and three CAMARA APIs with Docker Compose on one VM |
-| [Adding TEP to an existing Open5GS](docs/deploy-existing-open5gs.md) | An Open5GS (2.8.0 or later) you already run: TEP, the swap recorder and the CAMARA APIs next to it |
+| Core | Guide | For |
+|---|---|---|
+| Open5GS | [Deploying the Open5GS demo](docs/deploy-demo-open5gs.md) | Trying TEP end to end on an empty cluster: Open5GS, its UPF, TEP and all seven CAMARA APIs as one Helm release |
+| | [Adding to an existing Open5GS](docs/deploy-existing-open5gs.md) | An Open5GS (2.8.0 or later) you already run: TEP, the swap recorder and the CAMARA APIs next to it |
+| free5GC | [Deploying the free5GC demo](docs/deploy-demo-free5gc.md) | Trying TEP end to end on one VM with a real gNB: free5GC, TEP and the three CAMARA APIs free5GC supports, with Docker Compose |
+| | [Adding to an existing free5GC](docs/deploy-existing-free5gc.md) | A free5GC (v4.3.0) you already run, on Kubernetes or with Docker Compose: TEP and the three CAMARA APIs next to it |
 
 These docs are also published as a site: <https://p-net-emerging-networks-verticals.github.io/tep-architecture/>.
 

@@ -1,4 +1,4 @@
-# Adding TEP to an existing Open5GS
+# Adding TEP and the CAMARA APIs to an existing Open5GS
 
 This guide adds TEP and the CAMARA APIs to an Open5GS 5G core that already runs in a Kubernetes cluster, however it
 was installed. Nothing in the core is replaced: three charts are installed next to it.
@@ -9,7 +9,7 @@ was installed. Nothing in the core is replaced: three charts are installed next 
 | `oci://registry-1.docker.io/pnetrepo/open5gs-swap-events-chart` | open5gs-swap-events: records SIM and device swaps, which Open5GS doesn't keep |
 | `oci://registry-1.docker.io/pnetrepo/camara-chart` | The CAMARA APIs, calling TEP |
 
-To try everything on an empty cluster instead, see [Deploying the demo](deploy-demo.md).
+To try everything on an empty cluster instead, see [Deploying the Open5GS demo](deploy-demo-open5gs.md).
 
 ```mermaid
 flowchart LR
@@ -221,7 +221,7 @@ install stops with a message naming any setting that's missing.
 2. `GET /quality-profile` on TEP lists your profiles, and the QoS Profiles API returns the same.
 3. A Quality-On-Demand session for the UE's IPv4 address shows up as an app session in the PCF's log.
 4. For location verification, register your cells in TEP (`POST /tep-api/v1/cell`), as in
-   [Deploying the demo](deploy-demo.md#5-try-the-camara-apis).
+   [Deploying the Open5GS demo](deploy-demo-open5gs.md#5-try-the-camara-apis).
 
 ## Upgrading
 

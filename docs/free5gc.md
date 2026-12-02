@@ -45,7 +45,7 @@ the AMF and SMF through the NRF, and gets a token per service.
   v4.3.0, and also works with free5GC's later `main` (see [Versions](#versions)).
 - **free5gc-core-camara** is derived from [free5gc-compose](https://github.com/free5gc/free5gc-compose), reduced to
   what a real gNB uses. It runs on a VM rather than Kubernetes, because free5GC's UPF needs the gtp5g kernel module
-  built for the host's own kernel. See [Deploying the demo](deploy-demo.md#free5gc-on-a-vm).
+  built for the host's own kernel. See [Deploying the free5GC demo](deploy-demo-free5gc.md).
 
 There is no free5GC swap recorder and no separate UPF chart: neither is needed for the APIs free5GC supports today.
 
@@ -255,15 +255,12 @@ the demo's [TROUBLESHOOTING.md](https://github.com/p-NET-Emerging-Networks-Verti
 
 There are two ways to run TEP on free5GC:
 
-- **The demo**, [free5gc-core-camara](deploy-demo.md#free5gc-on-a-vm): free5GC v4.3.0 (AMF, SMF, UPF, NRF, AUSF, UDM,
+- **The demo**, [free5gc-core-camara](deploy-demo-free5gc.md): free5GC v4.3.0 (AMF, SMF, UPF, NRF, AUSF, UDM,
   UDR, PCF, NSSF, CHF, NEF, WebUI, MongoDB), free5gc-em, and the reachability, roaming and location verification
   services behind one Swagger UI, with Docker Compose on one Ubuntu VM.
-- **Next to a free5GC on Kubernetes**, such as one from the
-  [free5gc-helm](https://github.com/free5gc/free5gc-helm) charts: install free5gc-em from its chart,
-  `oci://registry-1.docker.io/pnetrepo/free5gc-em-chart`, whose defaults point at that chart's NRF and MongoDB, then
-  the camara chart with only `reachability`, `roaming` and `locationverification` enabled. There's no step-by-step
-  guide for this yet; the settings are in free5gc-em's
-  [README](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-em#deploying).
+- **An existing free5GC** (v4.3.0), on Kubernetes (e.g. from free5gc-helm) or with Docker Compose (e.g. from
+  free5gc-compose): free5gc-em and the three CAMARA APIs are installed next to it. free5gc-em registers with the
+  core's NRF as an AF. See [Adding to an existing free5GC](deploy-existing-free5gc.md).
 
 ```mermaid
 flowchart TB

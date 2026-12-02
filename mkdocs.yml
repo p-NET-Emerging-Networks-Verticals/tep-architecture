@@ -48,13 +48,18 @@ markdown_extensions:
 nav:
   - Overview: index.md
   - Deploy:
-      - Deploying the demo: deploy-demo.md
-      - Adding TEP to an existing Open5GS: deploy-existing-open5gs.md
+      - Open5GS:
+          - Deploying the demo: deploy-demo-open5gs.md
+          - Adding to an existing Open5GS: deploy-existing-open5gs.md
+      - free5GC:
+          - Deploying the demo: deploy-demo-free5gc.md
+          - Adding to an existing free5GC: deploy-existing-free5gc.md
+  - Implementations:
+      - Open5GS: open5gs.md
+      - free5GC: free5gc.md
   - Architecture:
       - TEP contract: tep-contract.md
       - CAMARA services: camara-services.md
       - Element managers: element-managers.md
-      - Open5GS implementation: open5gs.md
-      - free5GC implementation: free5gc.md
       - Deployment: deployment.md
       - Design decisions: decisions.md
