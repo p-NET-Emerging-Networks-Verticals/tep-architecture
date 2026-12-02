@@ -4,7 +4,7 @@ The choices that shape this architecture, and why.
 
 ## The contract is an OpenAPI spec
 
-The TEP API is one OpenAPI spec in [tep-openapi](https://github.com/pnet-software/tep-openapi).
+The TEP API is one OpenAPI spec in [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi).
 Each element manager generates its server from it, and camara-tep generates its client.
 
 **Why:** a spec is language-neutral, so an element manager for another core needn't be Java.
@@ -13,7 +13,7 @@ breaking change fails a build instead of a request at runtime.
 
 ## The CAMARA services share one repository
 
-[camara-tep](https://github.com/pnet-software/camara-tep) is one Maven reactor with shared
+[camara-tep](https://github.com/p-NET-Emerging-Networks-Verticals/camara-tep) is one Maven reactor with shared
 libraries (`tep-client`, `camara-common`) and one module per service. Each service has its
 own version, tag, image and chart.
 

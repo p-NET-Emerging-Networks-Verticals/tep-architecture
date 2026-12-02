@@ -212,7 +212,7 @@ helm upgrade --install camara oci://registry-1.docker.io/pnetrepo/camara-chart -
 **Tokens.** For real use, turn `global.camara.auth.enabled` on, and either run Keycloak with the chart
 (`global.camara.keycloak.deploy`, its `publicUrl`, `keycloak.admin.password`, and the Ingress) or point
 `global.camara.auth.issuerUri` at your own authorization server. The camara chart's
-[README](https://github.com/pnet-software/camara-tep/blob/main/charts/camara/README.md) covers every option, and the
+[README](https://github.com/p-NET-Emerging-Networks-Verticals/camara-tep/blob/main/charts/camara/README.md) covers every option, and the
 install stops with a message naming any setting that's missing.
 
 ## 5. Check it end to end

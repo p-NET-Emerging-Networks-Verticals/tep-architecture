@@ -1,8 +1,8 @@
 # The TEP contract
 
 The TEP API is the one interface between the CAMARA services and a 5G core. Its spec,
-[`tep-api.openapi.yaml`](https://github.com/pnet-software/tep-openapi/blob/main/tep-api.openapi.yaml)
-in [tep-openapi](https://github.com/pnet-software/tep-openapi), is the contract. Every
+[`tep-api.openapi.yaml`](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi/blob/main/tep-api.openapi.yaml)
+in [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi), is the contract. Every
 element manager serves it, and every client is generated from it. The current version is
 **TEP 1.0.0**.
 
@@ -66,7 +66,7 @@ own base path, instead of defining its own:
   `notificationDestination`. PUT isn't supported.
 
 The 3GPP operations are `$ref`s into
-[`TS29122_AsSessionWithQoS_Bundle.openapi.yaml`](https://github.com/pnet-software/tep-openapi/blob/main/TS29122_AsSessionWithQoS_Bundle.openapi.yaml).
+[`TS29122_AsSessionWithQoS_Bundle.openapi.yaml`](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi/blob/main/TS29122_AsSessionWithQoS_Bundle.openapi.yaml).
 That file is the 3GPP spec (V17.8.0) with the components it uses from TS 29.122 CommonData,
 TS 29.512, TS 29.514 and TS 29.571 copied in. Tools then resolve one file instead of a chain
 of five, and the 3GPP content stays unchanged.

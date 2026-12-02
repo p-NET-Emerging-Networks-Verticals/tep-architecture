@@ -2,9 +2,9 @@
 # Local preview: pip install -r requirements-docs.txt && mkdocs serve
 site_name: TEP architecture
 site_description: Telco Exposure & Programmability - CAMARA APIs on any 5G core
-site_url: https://pnet-software.github.io/tep-architecture/
-repo_url: https://github.com/pnet-software/tep-architecture
-repo_name: pnet-software/tep-architecture
+site_url: https://p-net-emerging-networks-verticals.github.io/tep-architecture/
+repo_url: https://github.com/p-NET-Emerging-Networks-Verticals/tep-architecture
+repo_name: p-NET-Emerging-Networks-Verticals/tep-architecture
 edit_uri: edit/main/docs/
 copyright: Copyright 2026 P-NET New Generation Emerging Networks &amp; Verticals Private Company. Apache License 2.0.
 

@@ -1,5 +1,5 @@
 # The docs site: built with MkDocs (mkdocs.yml) and published to GitHub Pages
-# (https://pnet-software.github.io/tep-architecture/).
+# (https://p-net-emerging-networks-verticals.github.io/tep-architecture/).
 #
 # - Pull requests build the site, so a broken link or page fails the check.
 # - Pushes to main (and a manual run) also publish it.

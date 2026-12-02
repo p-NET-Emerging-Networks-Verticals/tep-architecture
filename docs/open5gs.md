@@ -37,10 +37,10 @@ flowchart LR
 
 | Repository | What it holds |
 |---|---|
-| [open5gs-em](https://github.com/pnet-software/open5gs-em) | The TEP API on Open5GS |
-| [open5gs-swap-events](https://github.com/pnet-software/open5gs-swap-events) | Records SIM and device swaps from Open5GS's subscribers |
-| [open5gs-upf](https://github.com/pnet-software/open5gs-upf) | The Open5GS UPF as a chart of its own, associating to an SMF in another release |
-| [open5gs-core-camara](https://github.com/pnet-software/open5gs-core-camara) | The demo: the Open5GS core, its UPF, open5gs-em, open5gs-swap-events and the CAMARA APIs in one release |
+| [open5gs-em](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-em) | The TEP API on Open5GS |
+| [open5gs-swap-events](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-swap-events) | Records SIM and device swaps from Open5GS's subscribers |
+| [open5gs-upf](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-upf) | The Open5GS UPF as a chart of its own, associating to an SMF in another release |
+| [open5gs-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-core-camara) | The demo: the Open5GS core, its UPF, open5gs-em, open5gs-swap-events and the CAMARA APIs in one release |
 
 - **open5gs-em** is one Spring Boot app. Its server interfaces are generated from the TEP
   spec, whose copy it keeps in `src/main/resources/static/openapi/`. Its only northbound

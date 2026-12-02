@@ -23,7 +23,7 @@ core. Those APIs shouldn't be deployed in front of it: the CAMARA services turn 
 
 | Core | Element manager | TEP operations | CAMARA APIs | Details |
 |---|---|---|---|---|
-| Open5GS | [open5gs-em](https://github.com/pnet-software/open5gs-em) | All | All seven | [Open5GS implementation](open5gs.md) |
+| Open5GS | [open5gs-em](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-em) | All | All seven | [Open5GS implementation](open5gs.md) |
 | free5GC | [free5gc-em](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-em) | Subscribers, status, location, cells. Swaps, quality profiles and AS sessions with QoS answer 501. | Reachability, roaming, location verification | [free5GC implementation](free5gc.md) |
 
 How each core meets the table above:
@@ -45,7 +45,7 @@ How each core meets the table above:
    the UE. [Which CAMARA APIs free5GC can support](free5gc.md#which-camara-apis-free5gc-can-support) is a worked
    example.
 2. **Create the EM** in its own repository, e.g. `<core>-em`. Copy the two spec files from
-   [tep-openapi](https://github.com/pnet-software/tep-openapi) and generate the server
+   [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi) and generate the server
    from them.
 3. **Map each operation** to the core's data and network functions, using
    [the Open5GS mapping](open5gs.md#where-each-answer-comes-from) and

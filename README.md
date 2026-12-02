@@ -47,7 +47,7 @@ flowchart LR
     em --> pcf
 ```
 
-The [TEP contract](https://github.com/pnet-software/tep-openapi) is an OpenAPI spec. Every
+The [TEP contract](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi) is an OpenAPI spec. Every
 element manager's server and the CAMARA services' TEP client are generated from it, so the
 two sides can't drift apart.
 
@@ -55,9 +55,9 @@ two sides can't drift apart.
 
 | Repository | Layer | What it holds |
 |---|---|---|
-| [tep-openapi](https://github.com/pnet-software/tep-openapi) | Contract | The TEP API spec and the 3GPP AsSessionWithQoS bundle it references |
-| [tep-architecture](https://github.com/pnet-software/tep-architecture) | | These docs |
-| [camara-tep](https://github.com/pnet-software/camara-tep) | Northbound | The CAMARA services, their shared libraries, a chart per service and an umbrella chart |
+| [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi) | Contract | The TEP API spec and the 3GPP AsSessionWithQoS bundle it references |
+| [tep-architecture](https://github.com/p-NET-Emerging-Networks-Verticals/tep-architecture) | | These docs |
+| [camara-tep](https://github.com/p-NET-Emerging-Networks-Verticals/camara-tep) | Northbound | The CAMARA services, their shared libraries, a chart per service and an umbrella chart |
 
 Each implemented core adds its own southbound repositories (element manager, helpers and
 deployment chart). They're listed on the core's page.
@@ -78,7 +78,7 @@ deployment chart). They're listed on the core's page.
 
 | Core | Element manager | CAMARA APIs | Details |
 |---|---|---|---|
-| Open5GS | [open5gs-em](https://github.com/pnet-software/open5gs-em) | All seven | [Open5GS implementation](docs/open5gs.md) |
+| Open5GS | [open5gs-em](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-em) | All seven | [Open5GS implementation](docs/open5gs.md) |
 | free5GC | [free5gc-em](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-em) | Reachability, roaming, location verification | [free5GC implementation](docs/free5gc.md) |
 
 Tested end to end on Open5GS 2.8 with an Amarisoft Callbox and commercial 5G SA phones: see
@@ -110,7 +110,7 @@ To add a core, see [Adding another core](docs/element-managers.md#adding-another
 | [Deploying the demo](docs/deploy-demo.md) | Trying TEP end to end: Open5GS, TEP and all seven CAMARA APIs as one Helm release on Kubernetes, or free5GC, TEP and three CAMARA APIs with Docker Compose on one VM |
 | [Adding TEP to an existing Open5GS](docs/deploy-existing-open5gs.md) | An Open5GS (2.8.0 or later) you already run: TEP, the swap recorder and the CAMARA APIs next to it |
 
-These docs are also published as a site: <https://pnet-software.github.io/tep-architecture/>.
+These docs are also published as a site: <https://p-net-emerging-networks-verticals.github.io/tep-architecture/>.
 
 ## License
 

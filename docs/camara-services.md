@@ -1,6 +1,6 @@
 # CAMARA services
 
-[camara-tep](https://github.com/pnet-software/camara-tep) is one repository with one Spring
+[camara-tep](https://github.com/p-NET-Emerging-Networks-Verticals/camara-tep) is one repository with one Spring
 Boot service per CAMARA API. Each service turns a CAMARA request into TEP calls and maps the
 answer back. It has no code for any particular core.
 

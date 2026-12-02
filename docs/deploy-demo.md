@@ -14,7 +14,7 @@ instead.
 
 ## Open5GS on Kubernetes
 
-[open5gs-core-camara](https://github.com/pnet-software/open5gs-core-camara) runs TEP end to end as one Helm release:
+[open5gs-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-core-camara) runs TEP end to end as one Helm release:
 the Open5GS 5G core and its UPF, the TEP element manager for it, and the CAMARA APIs on top.
 
 ```mermaid
@@ -114,7 +114,7 @@ camara:
 ```
 
 A PLMN goes in all four lists: `guamiList`, `taiList`, `plmnList` and `nrf.config.servingList`. Every setting is
-described in the chart's [README](https://github.com/pnet-software/open5gs-core-camara/blob/main/charts/open5gs-core-camara/README.md),
+described in the chart's [README](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-core-camara/blob/main/charts/open5gs-core-camara/README.md),
 and `helm show values oci://registry-1.docker.io/pnetrepo/open5gs-core-camara` lists them all.
 
 ### 2. Install
@@ -187,7 +187,7 @@ The `nci` is the NR cell identity in nine hex digits, as the gNB is configured. 
 
 With tokens, each API checks an OAuth2 access token, as its CAMARA spec declares. The chart can run Keycloak behind
 the CAMARA Ingress: see "Turning on tokens" in the chart's
-[README](https://github.com/pnet-software/open5gs-core-camara/blob/main/charts/open5gs-core-camara/README.md#turning-on-tokens).
+[README](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-core-camara/blob/main/charts/open5gs-core-camara/README.md#turning-on-tokens).
 
 ### Removing it
 
@@ -373,7 +373,7 @@ would answer `503`. See [Which CAMARA APIs free5GC can support](free5gc.md#which
 
 The demo runs the CAMARA APIs with `AUTH_ENABLED=false`. camara-tep's services support OAuth2, with Keycloak or
 another authorization server: see camara-tep's
-[README](https://github.com/pnet-software/camara-tep#readme).
+[README](https://github.com/p-NET-Emerging-Networks-Verticals/camara-tep#readme).
 
 ### Removing it
 
