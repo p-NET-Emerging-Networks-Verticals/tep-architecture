@@ -1,0 +1,11 @@
+{#- The base of the top tabs' landing pages. Their footer's arrows lead to the previous and next tab -#}
+{% extends "main.html" %}
+
+{% block footer %}
+  {% set tabs = [] %}
+  {% for item in nav %}{% set _ = tabs.append(item.children[0] if item.children else item) %}{% endfor %}
+  {% set i = tabs.index(page) %}
+  {% with page = namespace(url=page.url, previous_page=tabs[i - 1] if i else none, next_page=tabs[i + 1] if i + 1 < tabs | length else none) %}
+    {% include "partials/footer.html" %}
+  {% endwith %}
+{% endblock %}

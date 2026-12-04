@@ -5,5 +5,4 @@ template: architecture.html
 hide:
   - navigation
   - toc
-  - footer
 ---

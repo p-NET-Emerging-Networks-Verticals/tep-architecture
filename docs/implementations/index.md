@@ -5,5 +5,4 @@ template: implementations.html
 hide:
   - navigation
   - toc
-  - footer
 ---

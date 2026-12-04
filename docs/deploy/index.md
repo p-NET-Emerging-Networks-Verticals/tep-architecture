@@ -5,5 +5,4 @@ template: deploy.html
 hide:
   - navigation
   - toc
-  - footer
 ---
