@@ -4,14 +4,26 @@ site_name: TEP architecture
 site_description: Telco Exposure & Programmability - CAMARA APIs on any 5G core
 site_url: https://p-net-emerging-networks-verticals.github.io/tep-architecture/
 repo_url: https://github.com/p-NET-Emerging-Networks-Verticals/tep-architecture
-repo_name: p-NET-Emerging-Networks-Verticals/tep-architecture
+repo_name: tep-architecture
 edit_uri: edit/main/docs/
 copyright: Copyright 2026 P-NET New Generation Emerging Networks &amp; Verticals Private Company. Apache License 2.0.
 
 theme:
   name: material
+  # P-NET's logo, the home page and the footer; the colours are in docs/stylesheets/pnet.css
+  custom_dir: overrides
+  favicon: assets/favicon.png
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: DM Sans
+    code: JetBrains Mono
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
+    - toc.follow
     - navigation.top
     - navigation.footer
     - content.code.copy
@@ -19,18 +31,25 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Light mode
 
+extra_css:
+  - stylesheets/pnet.css
+
 plugins:
   - search
-  # docs/index.md includes the repository's README.md, so the overview has one source
+  # docs/overview.md includes the repository's README.md, so the overview has one source
   - include-markdown
 
 markdown_extensions:
@@ -46,18 +65,26 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
-  - Overview: index.md
+  - Home: index.md
+  - Overview: overview.md
   - Deploy:
+      - deploy/index.md
       - Open5GS:
           - Deploying the demo: deploy-demo-open5gs.md
           - Adding to an existing Open5GS: deploy-existing-open5gs.md
+      - OpenAirInterface:
+          - Deploying the demo: deploy-demo-oai.md
+          - Adding to an existing OAI core: deploy-existing-oai.md
       - free5GC:
           - Deploying the demo: deploy-demo-free5gc.md
           - Adding to an existing free5GC: deploy-existing-free5gc.md
   - Implementations:
+      - implementations/index.md
       - Open5GS: open5gs.md
+      - OpenAirInterface: oai.md
       - free5GC: free5gc.md
   - Architecture:
+      - architecture/index.md
       - TEP contract: tep-contract.md
       - CAMARA services: camara-services.md
       - Element managers: element-managers.md

@@ -1,0 +1,27 @@
+{#-
+  The cores TEP runs on, and which CAMARA API runs on which. The home page and the section pages read it from here.
+  Keep it in step with "Implemented cores" in README.md.
+-#}
+{% set cores = [
+  {"id": "open5gs", "name": "Open5GS", "em": "open5gs-em", "page": "open5gs/", "count": "All seven",
+   "demo": "deploy-demo-open5gs/", "existing": "deploy-existing-open5gs/",
+   "where": "One Helm release on Kubernetes", "needs": "Open5GS 2.8.0 or later, on Kubernetes",
+   "sources": [("Subscribers", "MongoDB"), ("Device status", "AMF and SMF, when asked"), ("Location", "AMF, when asked"), ("Quality of service", "PCF"), ("SIM and device swaps", "A swap recorder")]},
+  {"id": "oai", "name": "OpenAirInterface", "abbr": "OAI", "em": "oai-em", "page": "oai/", "count": "Five of the seven",
+   "demo": "deploy-demo-oai/", "existing": "deploy-existing-oai/",
+   "where": "One VM with Docker Compose, for a real gNB", "needs": "OAI CN5G, on Kubernetes or with Docker Compose",
+   "sources": [("Subscribers", "MySQL"), ("Device status", "AMF and SMF events"), ("Location", "AMF events"), ("Quality of service", "PCF"), ("SIM and device swaps", none)]},
+  {"id": "free5gc", "name": "free5GC", "em": "free5gc-em", "page": "free5gc/", "count": "Three of the seven",
+   "demo": "deploy-demo-free5gc/", "existing": "deploy-existing-free5gc/",
+   "where": "One VM with Docker Compose, for a real gNB", "needs": "free5GC v4.3.0, on Kubernetes or with Docker Compose",
+   "sources": [("Subscribers", "MongoDB"), ("Device status", "AMF and SMF, when asked"), ("Location", "AMF, for connected devices"), ("Quality of service", none), ("SIM and device swaps", none)]},
+] %}
+{% set apis = [
+  {"name": "Device Reachability Status", "gives": "Whether the network can reach the device", "short": "Reachability", "cores": ["open5gs", "free5gc", "oai"]},
+  {"name": "Device Roaming Status", "gives": "Whether the device is roaming", "short": "Roaming", "cores": ["open5gs", "free5gc", "oai"]},
+  {"name": "Device Location Verification", "gives": "Whether the device is in a given area", "short": "Location", "cores": ["open5gs", "free5gc", "oai"]},
+  {"name": "Quality-On-Demand", "gives": "A chosen quality of service for a device's traffic", "short": "Quality-On-Demand", "cores": ["open5gs", "oai"]},
+  {"name": "QoS Profiles", "gives": "The quality levels the network offers", "short": "QoS Profiles", "cores": ["open5gs", "oai"]},
+  {"name": "SIM Swap", "gives": "When the number last moved to another SIM", "short": "SIM Swap", "cores": ["open5gs"]},
+  {"name": "Device Swap", "gives": "When the number last moved to another device", "short": "Device Swap", "cores": ["open5gs"]},
+] %}

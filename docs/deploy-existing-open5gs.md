@@ -37,6 +37,11 @@ flowchart LR
     em -- "Npcf_PolicyAuthorization" --> pcf
     pcf -- "notifications" --> em
     swap -- "read/write" --> mongo
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class em,swap tepApi
 ```
 
 ## What your Open5GS must have

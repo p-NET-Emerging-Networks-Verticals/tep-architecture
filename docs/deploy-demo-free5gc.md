@@ -31,6 +31,11 @@ flowchart LR
     tep --> smf
     upf -- "PFCP" --> smf
     upf -- "N6, NAT" --> internet(["Internet"])
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class tep tepApi
 ```
 
 The repository's [README](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-core-camara#readme) has every

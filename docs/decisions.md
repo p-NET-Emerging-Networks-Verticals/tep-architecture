@@ -44,7 +44,7 @@ unchanged, and quality profiles are referenced by name (`qosReference`).
 
 **Why:** it is the standard northbound API of a NEF. A core with a NEF of its own can serve
 it as is. For a core without one, the element manager acts as that NEF in front of the PCF
-(as [open5gs-em](open5gs.md#qos-on-open5gs) does).
+(as [open5gs-em](open5gs.md#qos-on-open5gs) and [oai-em](oai.md#qos-on-oai) do).
 
 ## The core decides roaming
 
@@ -74,6 +74,9 @@ and gNB never get its QoS. An AS session would report QoS the network doesn't gi
 would advertise QoS the core can't deliver. Likewise, a swaps answer of "nothing recorded yet" would suggest a swap
 could be recorded later. A 501 says plainly that the core can't, and the deployment leaves the CAMARA API out.
 
+The same goes for half an answer. OAI exposes no device changes, so oai-em answers 501 for swaps as a whole: SIM swaps
+alone would read as "this device never changed".
+
 ## Feasibility is checked in the core's code
 
 Before an operation is mapped to a core, the core's code is read to check that it acts on the request end to end,
@@ -92,14 +95,18 @@ storage, ports and hosts, go in its values file.
 
 **Why:** the same released chart installs in a lab or in production. Only the values differ.
 
-## The free5GC demo runs on a VM
+## The free5GC and OAI demos run on a VM
 
-The free5GC demo, free5gc-core-camara, runs with Docker Compose on one Ubuntu VM, not as a Helm release.
+The free5GC demo, free5gc-core-camara, and the OAI demo, oai-core-camara, run with Docker Compose on one Ubuntu VM, not as
+a Helm release.
 
 **Why:** free5GC's UPF needs the gtp5g kernel module, built for the host's own kernel and loaded before the UPF
 starts. One VM that a real gNB connects to straight away is the simplest setup that satisfies that. It also stays
 close to free5GC's own free5gc-compose, which it's derived from. free5gc-em still has a Helm chart, for a free5GC that
 runs on Kubernetes.
+
+OAI's UPF needs no kernel module, but it runs on the host's network, so that a gNB sends user traffic straight to the VM's
+own address. The demo follows the free5GC one, so both are set up the same way. oai-em has a Helm chart too.
 
 ## Not in scope
 

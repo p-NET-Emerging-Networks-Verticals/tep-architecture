@@ -40,6 +40,11 @@ flowchart LR
     em -- "register as an AF,<br/>discovery, tokens" --> nrf
     em --> amf
     em --> smf
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class em tepApi
 ```
 
 ## What your free5GC must have

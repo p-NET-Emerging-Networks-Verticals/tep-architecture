@@ -1,0 +1,34 @@
+{#- The Implementations section's landing page -#}
+{% extends "main.html" %}
+{% from "partials/cores.html" import cores %}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset home landing">
+  <h1>Implementations</h1>
+  <p class="landing__lead">Each 5G core has its own element manager, which answers the TEP API. Here is where each one gets its answers.</p>
+
+  <div class="cores">
+    {% for core in cores %}
+    <section class="core">
+      <header>
+        <h2 id="{{ core.id }}">{{ core.name }}</h2>
+        <p>{{ core.count }} CAMARA APIs</p>
+      </header>
+      <dl>
+        {% for label, source in core.sources %}
+        <div{% if not source %} class="none"{% endif %}><dt>{{ label }}</dt><dd>{{ source or "Not available" }}</dd></div>
+        {% endfor %}
+      </dl>
+      <footer>
+        <a href="{{ core.page | url }}">How it works<span class="sr"> on {{ core.name }}</span></a>
+        <a href="https://github.com/p-NET-Emerging-Networks-Verticals/{{ core.em }}">{{ core.em }} on GitHub</a>
+      </footer>
+    </section>
+    {% endfor %}
+  </div>
+
+  <p class="landing__more">Running another core? See <a href="{{ 'element-managers/' | url }}#adding-another-core">Adding another core</a>.</p>
+</article>
+</div>
+{% endblock %}

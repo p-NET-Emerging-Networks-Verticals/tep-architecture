@@ -31,6 +31,11 @@ flowchart LR
     em -- "PDU sessions, QoS flows" --> smf
     em -- "app sessions" --> pcf
     pcf -- "termination notifications" --> em
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class em,swap tepApi
 ```
 
 ## Repositories
@@ -129,6 +134,11 @@ flowchart TB
     upf -- PFCP --> core
     em --> core
     swap --> core
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class em,swap tepApi
 ```
 
 Inside the cluster, TEP, MongoDB, the PCF SBI and the AMF/SMF metrics are ClusterIP. In the demo,

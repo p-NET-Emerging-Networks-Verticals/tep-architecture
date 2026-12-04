@@ -32,6 +32,11 @@ flowchart LR
     tep --> pcf
     swap --> mongo
     upf -- "PFCP" --> smf
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class swap,tep tepApi
 ```
 
 There is no simulated radio: a gNB (real or simulated, such as UERANSIM) connects to the AMF, and UEs attach

@@ -4,8 +4,8 @@ Everything runs on Kubernetes, installed with Helm charts from Docker Hub
 (`oci://registry-1.docker.io/pnetrepo`). Next to a 5G core, a deployment adds two things: the
 core's element manager (with any helpers it needs), and the CAMARA APIs.
 
-The one exception is the free5GC demo, which runs the same images with Docker Compose on one VM. free5GC's UPF
-needs the gtp5g kernel module built for the host's own kernel (see [below](#ways-to-deploy)).
+The exceptions are the free5GC and OAI demos, which run the same images with Docker Compose on one VM that a real gNB
+connects to (see [below](#ways-to-deploy), and [why](decisions.md#the-free5gc-and-oai-demos-run-on-a-vm)).
 
 ```mermaid
 flowchart TB
@@ -33,6 +33,11 @@ flowchart TB
     apis -- "TEP, cluster-internal" --> em
     em --> core
     helpers --> core
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class apis camaraApi
+    class em,helpers tepApi
 ```
 
 ## The releases
@@ -58,11 +63,14 @@ PLMNs, storage class, NodePorts and Ingress host in its values files.
 |---|---|---|---|
 | The Open5GS demo | Open5GS | Trying TEP end to end on an empty cluster: one Helm release with Open5GS, its UPF, the EM, its helpers and all seven CAMARA APIs | [Deploying the Open5GS demo](deploy-demo-open5gs.md) |
 | The free5GC demo | free5GC | Trying TEP end to end on one VM with a real gNB: Docker Compose with free5GC, the EM and the three CAMARA APIs free5GC supports | [Deploying the free5GC demo](deploy-demo-free5gc.md) |
+| The OAI demo | OpenAirInterface | Trying TEP end to end on one VM with a real gNB: Docker Compose with OAI, the EM and the five CAMARA APIs OAI supports | [Deploying the OAI demo](deploy-demo-oai.md) |
 | Next to an existing core | Open5GS | An Open5GS you already run: the EM, its helpers and the CAMARA APIs, each from its own chart | [Adding to an existing Open5GS](deploy-existing-open5gs.md) |
 | Next to an existing core | free5GC | A free5GC you already run, on Kubernetes or with Docker Compose: the EM and three CAMARA APIs | [Adding to an existing free5GC](deploy-existing-free5gc.md) |
+| Next to an existing core | OpenAirInterface | An OAI core you already run, on Kubernetes or with Docker Compose: the EM and up to five CAMARA APIs | [Adding to an existing OAI core](deploy-existing-oai.md) |
 
 Only enable the CAMARA APIs the core's element manager can serve. The others would answer `503 UNAVAILABLE`.
-Each core's specifics are on its page: [Open5GS](open5gs.md#deployment), [free5GC](free5gc.md#deployment).
+Each core's specifics are on its page: [Open5GS](open5gs.md#deployment), [free5GC](free5gc.md#deployment),
+[OpenAirInterface](oai.md#deployment).
 
 ## Images, charts and releases
 
@@ -75,7 +83,7 @@ publishes it to Docker Hub (`pnetrepo`), and creates a GitHub Release with its n
 | camara-tep | `camara-vX.Y.Z` | Chart `pnetrepo/camara-chart`, which pins one released version of each service chart |
 | An element manager or helper | `vX.Y.Z` | Image `pnetrepo/<component>` and chart `pnetrepo/<component>-chart` |
 | A demo chart | `vX.Y.Z` | Chart `pnetrepo/<core>-core-camara`, which pins one version of each chart it combines |
-| free5gc-core-camara | | Nothing: it's cloned onto the VM, and pins image tags in its `docker-compose.yaml` |
+| free5gc-core-camara, oai-core-camara | | Nothing: they're cloned onto the VM, and pin their images in `docker-compose.yaml` |
 
 Upgrading a component in a deployment therefore takes one or two steps. Release the component,
 then either upgrade its own release, or bump its pinned version in the umbrella chart (camara or
@@ -91,6 +99,6 @@ the demo) and release that.
 | TEP → CAMARA QoD notifications | **None.** `/tep-notifications` is outside the Ingress's paths. |
 | Element manager → core | Cluster-internal. The core's data store, SBI and metrics endpoints stay ClusterIP. |
 | Outside → core | Only what the RAN needs (NGAP for gNBs) and any operator UI the core ships. Each core's page lists its exposed ports. |
-| The free5GC demo | **None on TEP or the CAMARA APIs**: both are published on the VM's `API_BIND_IP`, along with the WebUI. Keep that address on a management network, or firewall the ports. |
+| The free5GC and OAI demos | **None on TEP or the CAMARA APIs**: both are published on the VM's `API_BIND_IP`, along with free5GC's WebUI. Keep that address on a management network, or firewall the ports. |
 
 Phone numbers never appear in URLs on any hop, and the services mask them in logs.

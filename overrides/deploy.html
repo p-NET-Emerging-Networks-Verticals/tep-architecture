@@ -1,0 +1,30 @@
+{#- The Deploy section's landing page -#}
+{% extends "main.html" %}
+{% from "partials/cores.html" import cores, apis %}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset home landing">
+  <h1>Deploy TEP</h1>
+  <p class="landing__lead">Pick your 5G core. Then start from scratch with a demo, or add TEP to a core you already run.</p>
+
+  {% for core in cores %}
+  <section class="pick">
+    <div class="pick__core">
+      <h2 id="{{ core.id }}">{{ core.name }}</h2>
+    </div>
+    <a class="pick__option" href="{{ core.demo | url }}">
+      <strong>Start from scratch</strong>
+      <span>{{ core.where }}</span>
+    </a>
+    <a class="pick__option" href="{{ core.existing | url }}">
+      <strong>Add to an existing core</strong>
+      <span>{{ core.needs }}</span>
+    </a>
+  </section>
+  {% endfor %}
+
+  <p class="landing__more">For charts, images, releases and trust boundaries, see <a href="{{ 'deployment/' | url }}">Deployment</a>.</p>
+</article>
+</div>
+{% endblock %}

@@ -104,7 +104,7 @@ sequenceDiagram
 - **Visibility.** A session is visible only to the API client that created it and, with a
   three-legged token, to its subscriber.
 - **Below TEP**, how the element manager gets the core to apply the QoS is up to that core.
-  For Open5GS, see [QoS on Open5GS](open5gs.md#qos-on-open5gs). free5GC can't apply it, so its element manager
+  See [QoS on Open5GS](open5gs.md#qos-on-open5gs) and [QoS on OAI](oai.md#qos-on-oai). free5GC can't apply it, so its element manager
   answers 501: see [Quality-On-Demand on free5GC](free5gc.md#quality-on-demand-not-feasible-on-stock-free5gc).
 
 ## When the core can't answer

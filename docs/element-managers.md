@@ -25,17 +25,18 @@ core. Those APIs shouldn't be deployed in front of it: the CAMARA services turn 
 |---|---|---|---|---|
 | Open5GS | [open5gs-em](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-em) | All | All seven | [Open5GS implementation](open5gs.md) |
 | free5GC | [free5gc-em](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-em) | Subscribers, status, location, cells. Swaps, quality profiles and AS sessions with QoS answer 501. | Reachability, roaming, location verification | [free5GC implementation](free5gc.md) |
+| OpenAirInterface (OAI) | [oai-em](https://github.com/p-NET-Emerging-Networks-Verticals/oai-em) | All but swaps, which answer 501 | All but SIM swap and device swap | [OpenAirInterface implementation](oai.md) |
 
 How each core meets the table above:
 
-| TEP needs | Open5GS | free5GC |
-|---|---|---|
-| Read and write subscribers | MongoDB, the WebUI's collection | MongoDB, the WebUI's documents |
-| UE state, serving PLMN, PDU sessions | AMF and SMF metrics servers (`/ue-info`, `/pdu-info`) | AMF and SMF OAM APIs, with an NRF token. No QoS flows. |
-| The UE's current cell | AMF `/ue-info` | AMF Namf_Location, for connected UEs only |
-| IMSI and IMEISV changes | open5gs-swap-events | None. IMSI changes could be recorded; the IMEISV isn't exposed. |
-| QoS on an application flow | PCF Npcf_PolicyAuthorization with `qos_profiles` | None: the PCF ignores `qosReference`, and the SMF never signals the new flow to the UE or gNB |
-| Notifications when the network ends a flow | PCF app session termination | None |
+| TEP needs | Open5GS | free5GC | OAI |
+|---|---|---|---|
+| Read and write subscribers | MongoDB, the WebUI's collection | MongoDB, the WebUI's documents | MySQL, the UDR's tables |
+| UE state, serving PLMN, PDU sessions | AMF and SMF metrics servers (`/ue-info`, `/pdu-info`) | AMF and SMF OAM APIs, with an NRF token. No QoS flows. | AMF and SMF events, from when the EM subscribes. No QoS flows. |
+| The UE's current cell | AMF `/ue-info` | AMF Namf_Location, for connected UEs only | AMF events, at registration and handover |
+| IMSI and IMEISV changes | open5gs-swap-events | None. IMSI changes could be recorded; the IMEISV isn't exposed. | None: the IMEISV isn't exposed |
+| QoS on an application flow | PCF Npcf_PolicyAuthorization with `qos_profiles` | None: the PCF ignores `qosReference`, and the SMF never signals the new flow to the UE or gNB | PCF Npcf_PolicyAuthorization with `qos_references` |
+| Notifications when the network ends a flow | PCF app session termination | None | The SMF's PDU session release event. The PCF sends none. |
 
 ## Adding another core
 
@@ -48,8 +49,9 @@ How each core meets the table above:
    [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi) and generate the server
    from them.
 3. **Map each operation** to the core's data and network functions, using
-   [the Open5GS mapping](open5gs.md#where-each-answer-comes-from) and
-   [the free5GC mapping](free5gc.md#where-each-answer-comes-from) as references. Operations the core can't support
+   [the Open5GS mapping](open5gs.md#where-each-answer-comes-from),
+   [the free5GC mapping](free5gc.md#where-each-answer-comes-from) and
+   [the OAI mapping](oai.md#where-each-answer-comes-from) as references. Operations the core can't support
    answer 501, with a problem that says why.
 4. **Keep the conventions:** opaque subscriber ids, phone numbers only in bodies, the
    `x-correlator` echo, and RFC 9457 errors.

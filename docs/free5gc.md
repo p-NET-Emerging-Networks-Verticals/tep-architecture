@@ -26,6 +26,11 @@ flowchart LR
     em -- "registers as an AF" --> nrf
     em -- "status, location" --> amf
     em -- "PDU sessions" --> smf
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class em tepApi
 ```
 
 Unlike open5gs-em, free5gc-em is a network function of the core as far as free5GC is concerned. free5GC's AMF and
@@ -276,6 +281,11 @@ flowchart TB
     camara -- "TEP, Docker network" --> em
     em --> core
     upf -- PFCP --> core
+
+    classDef camaraApi stroke:#098ff1,stroke-width:3px
+    classDef tepApi stroke:#f07d00,stroke-width:3px
+    class camara camaraApi
+    class em tepApi
 ```
 
 In the demo, the gNB reaches the AMF (SCTP 38412) and UPF (UDP 2152) on the VM's N2 and N3 addresses. The WebUI (5000),

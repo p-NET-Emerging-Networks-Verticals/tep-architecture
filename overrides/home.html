@@ -1,0 +1,79 @@
+{#- The home page -#}
+{% extends "main.html" %}
+
+{% from "partials/cores.html" import cores, apis %}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset home">
+
+  <section class="home-hero">
+    <div class="home-hero__text">
+      <h1>CAMARA APIs on any 5G core<span class="home-dot">.</span></h1>
+      <p>TEP puts one API between your applications and the 5G core. Change the core, and the CAMARA APIs on top stay the same.</p>
+      <p class="home-actions">
+        <a class="md-button md-button--primary" href="#compare">Choose your core</a>
+        <a class="md-button" href="{{ 'overview/' | url }}">How it works</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="home-about">
+    <div class="home-rise" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="home-about__text">
+    <h2>One API between applications and the core</h2>
+    <p>A 5G core knows things that applications can use: whether a phone is reachable, which area it is in, or when its number last moved to another SIM. <a href="https://camaraproject.org/">CAMARA</a> defines standard APIs for asking. But every core keeps its answers in its own way, so those APIs would have to be built again for each one.</p>
+    <p>With TEP, they are built once. The CAMARA services call the TEP API and know nothing about the core behind it. Each core has an element manager, which answers the TEP API from that core's own data. To change the core, you deploy another element manager, and the CAMARA services stay as they are.</p>
+    <p>TEP runs on three open source cores today, and has been tested with commercial 5G phones on Open5GS and free5GC.</p>
+    </div>
+  </section>
+
+  <section class="home-compare">
+    <h2 id="compare">Choose your core</h2>
+    <p>The core decides which CAMARA APIs you can offer, because some cores don't have the data or the controls that an API needs. For each core, you can deploy a demo that includes it, or add TEP to one you already run.</p>
+    <div class="home-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">CAMARA API</th>
+          {% for core in cores %}<th scope="col"><a href="{{ core.page | url }}">{% if core.abbr %}<span class="wide">{{ core.name }}</span><span class="narrow">{{ core.abbr }}</span>{% else %}{{ core.name }}{% endif %}</a></th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for api in apis %}
+        <tr>
+          <th scope="row">{{ api.name }}<small>{{ api.gives }}</small></th>
+          {% for core in cores %}
+          {% if core.id in api.cores %}<td class="yes">Yes</td>{% else %}<td class="no">No</td>{% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Starting from scratch</th>
+          {% for core in cores %}<td><a href="{{ core.demo | url }}">Deploy the demo</a><small>{{ core.where }}</small></td>{% endfor %}
+        </tr>
+        <tr>
+          <th scope="row">Already running the core</th>
+          {% for core in cores %}<td><a href="{{ core.existing | url }}">Add TEP to it</a></td>{% endfor %}
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+  </section>
+
+  <section class="home-read">
+    <h2>Understand the architecture</h2>
+    <ul>
+      <li><a href="{{ 'tep-contract/' | url }}">The TEP contract</a><span>What the API offers, and how it's versioned</span></li>
+      <li><a href="{{ 'camara-services/' | url }}">CAMARA services</a><span>How a CAMARA request becomes TEP calls</span></li>
+      <li><a href="{{ 'element-managers/' | url }}">Element managers</a><span>What a core must provide, and how to add another one</span></li>
+      <li><a href="{{ 'deployment/' | url }}">Deployment</a><span>Charts, images, releases and trust boundaries</span></li>
+      <li><a href="{{ 'decisions/' | url }}">Design decisions</a><span>The choices behind the architecture, and why</span></li>
+    </ul>
+  </section>
+
+</article>
+</div>
+{% endblock %}

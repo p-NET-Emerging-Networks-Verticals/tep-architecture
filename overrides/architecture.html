@@ -1,0 +1,62 @@
+{#- The Architecture section's landing page -#}
+{% extends "main.html" %}
+{% from "partials/cores.html" import cores, apis %}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset home landing">
+  <h1>Architecture</h1>
+  <p class="landing__lead">Applications call standard CAMARA APIs. TEP carries each request to the 5G core behind them, whichever core that is.</p>
+
+  <section class="tier">
+    <div class="tier__text">
+      <h2>Applications</h2>
+      <p>Call the CAMARA APIs with an OAuth2 token</p>
+    </div>
+    <div class="tier__boxes"><div class="tier__box tier__box--quiet">Your applications</div></div>
+  </section>
+
+  <section class="tier">
+    <div class="tier__text">
+      <h2><a href="{{ 'camara-services/' | url }}">CAMARA services</a></h2>
+      <p>Turn each CAMARA request into TEP calls</p>
+    </div>
+    <div class="tier__boxes">
+      <div class="tier__box tier__box--camara">{% for api in apis %}<span>{{ api.short }}</span> {% endfor %}</div>
+    </div>
+  </section>
+
+  <section class="tier">
+    <div class="tier__text">
+      <h2><a href="{{ 'tep-contract/' | url }}">TEP contract</a></h2>
+      <p>The one API that every core answers</p>
+    </div>
+    <div class="tier__boxes"><div class="tier__box tier__box--tep">TEP API</div></div>
+  </section>
+
+  <section class="tier">
+    <div class="tier__text">
+      <h2><a href="{{ 'element-managers/' | url }}">Element managers</a></h2>
+      <p>Answer the TEP API, one for each core</p>
+    </div>
+    <div class="tier__boxes">{% for core in cores %}<div class="tier__box tier__box--tep tier__box--code">{{ core.em }}</div>{% endfor %}</div>
+  </section>
+
+  <section class="tier">
+    <div class="tier__text">
+      <h2><a href="{{ 'implementations/' | url }}">5G cores</a></h2>
+      <p>Hold the subscribers and run the network</p>
+    </div>
+    <div class="tier__boxes">{% for core in cores %}<a class="tier__box tier__box--quiet" href="{{ core.page | url }}">{% if core.abbr %}<span class="wide">{{ core.name }}</span><span class="narrow">{{ core.abbr }}</span>{% else %}{{ core.name }}{% endif %}</a>{% endfor %}</div>
+  </section>
+
+  <section class="home-read">
+    <h2>Running it, and why it's built this way</h2>
+    <ul>
+      <li><a href="{{ 'deployment/' | url }}">Deployment</a><span>Charts, images, releases and trust boundaries</span></li>
+      <li><a href="{{ 'decisions/' | url }}">Design decisions</a><span>The choices behind the architecture</span></li>
+    </ul>
+  </section>
+</article>
+</div>
+{% endblock %}
