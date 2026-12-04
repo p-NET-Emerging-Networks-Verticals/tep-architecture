@@ -1,6 +1,6 @@
 # Deploying the Open5GS demo
 
-[open5gs-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-core-camara) runs TEP end to end as one Helm release:
+[open5gs-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/open5gs-core-camara) runs Telco Exposure & Programmability (TEP) end to end as one Helm release:
 the Open5GS 5G core and its UPF, the TEP element manager for it, and all seven CAMARA APIs on top. Use it to try TEP
 on a cluster of your own, or to show it. To add TEP and the CAMARA APIs to an Open5GS you already run, see
 [Adding to an existing Open5GS](deploy-existing-open5gs.md) instead.

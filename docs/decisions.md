@@ -4,7 +4,7 @@ The choices that shape this architecture, and why.
 
 ## The contract is an OpenAPI spec
 
-The TEP API is one OpenAPI spec in [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi).
+The Telco Exposure & Programmability (TEP) API is one OpenAPI spec in [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi).
 Each element manager generates its server from it, and camara-tep generates its client.
 
 **Why:** a spec is language-neutral, so an element manager for another core needn't be Java.

@@ -6,7 +6,6 @@
   --pnet-ink: #030405;
   --pnet-red: #e84e0e;
   --pnet-orange: #f07d00;
-  --pnet-yellow: #fecc00;
   --camara-blue: #098ff1;
 }
 
@@ -29,7 +28,6 @@
   --md-footer-bg-color: var(--pnet-ink);
   --md-footer-bg-color--dark: var(--pnet-ink);
   --tep-line: #dfe0e2;
-  --tep-yes: #0668b3;
 }
 [data-md-color-scheme="slate"] {
   --md-default-fg-color: #ecedee;
@@ -49,7 +47,6 @@
   --md-footer-bg-color: var(--pnet-ink);
   --md-footer-bg-color--dark: var(--pnet-ink);
   --tep-line: #2f3237;
-  --tep-yes: #5cb8fb;
 }
 /* Diagrams */
 [data-md-color-scheme] {
@@ -70,6 +67,8 @@
 .md-header--shadow { box-shadow: none; }
 .md-header__button.md-logo img { height: 1.35rem; width: auto; }
 .md-header__title { font-weight: 500; }
+@media screen and (min-width: 60em) and (max-width: 76.2344em) { .md-header__title { font-size: .72rem; } }
+@media screen and (min-width: 60em) and (max-width: 68em) { .md-header__source { display: none; } }
 .md-tabs__link { font-size: .72rem; font-weight: 500; opacity: 1; color: var(--md-default-fg-color--light); }
 .md-tabs__link:hover { color: var(--md-default-fg-color); }
 .md-tabs__item--active { box-shadow: inset 0 -3px var(--pnet-red); }
@@ -120,31 +119,27 @@
 /* ---- Home ---- */
 .home { padding-top: 1.6rem; }
 .home::before { display: none; }
-.home-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: clamp(18rem, 100svh - 15.5rem, 34rem); }
+.home-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: clamp(18rem, 100svh - 17rem, 28rem); }
 .md-typeset .home-hero h1 { font-size: clamp(2.2rem, 1rem + 5vw, 3.8rem); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 1.1rem; }
 .home-dot { color: var(--pnet-orange); }
 .home-hero__text > p { font-size: .95rem; line-height: 1.55; max-width: 30rem; margin-inline: auto; color: var(--md-default-fg-color--light); }
+.home-hero__text strong { color: var(--md-default-fg-color); }
 .home-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
 .md-typeset .home-actions .md-button { font-size: .8rem; }
 
-
-/* P-NET's three arcs. They start narrow, as in the logo, and widen on scroll until they fill the screen */
-.home-about { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: 13rem 0 17rem; overflow: clip; color: var(--pnet-ink); view-timeline: --rise block; }
-/* Below the text, the colour fades into the page */
-.home-rise { position: absolute; inset: 0; mask-image: linear-gradient(to top, transparent, #0000000d 1.5rem, #0000004d 5rem, #000000b3 9.5rem, #000000f2 13.5rem, #000 16rem); }
-.home-rise span { --w: max(150vw, 2.3 * min(100vw, 38rem)); position: absolute; top: 0; bottom: 0; left: calc(50% - var(--w) / 2); width: var(--w); border-radius: 50% 50% 0 0 / 10rem 10rem 0 0; background: var(--pnet-yellow); --from: .4; }
-.home-rise span:nth-child(2) { top: 2.4rem; background: var(--pnet-orange); --from: .3; }
-.home-rise span:nth-child(3) { top: 4.8rem; background: linear-gradient(to top, var(--pnet-yellow), var(--pnet-orange) 8rem, var(--pnet-red) 16rem); --from: .2; }
-.home-about__text { position: relative; width: min(38rem, 100% - 2.4rem); margin: 0 auto; }
-.md-typeset .home-about h2 { color: inherit; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.3rem); line-height: 1.1; margin: 0 0 1.4rem; }
-.home-about p { font-size: .95rem; font-weight: 500; }
-.md-content .md-typeset .home-about a:not(.md-button) { color: inherit; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .home-rise span { animation: home-rise linear both; animation-timeline: --rise; animation-range: entry 0% entry 90%; }
-  }
+/* The text between the three parentheses of P-NET's logo: above and to the left, below and to the right */
+.home-about { display: grid; gap: 1.6rem; padding: 2rem 0; }
+.md-typeset .home-about h2 { font-size: 1.6rem; margin: 0 0 1.2rem; }
+.home-about p { font-size: .88rem; }
+.md-typeset .paren { width: auto; height: 5rem; }
+.paren--open { transform: rotate(180deg); }
+.paren--close { justify-self: end; }
+@media screen and (min-width: 45em) {
+  .home-about { grid-template-columns: auto 1fr auto; gap: 2rem; }
+  .home-about__text { padding: 5rem 0; }
+  .md-typeset .paren { height: 9rem; }
+  .paren--close { align-self: end; }
 }
-@keyframes home-rise { from { transform: scaleX(var(--from)); } }
 
 .md-typeset .home-compare h2,
 .md-typeset .home-read h2 { font-size: 1.6rem; margin: 4.2rem 0 1.2rem; }
@@ -159,7 +154,7 @@
 .md-typeset .home-table tbody th,
 .md-typeset .home-table tfoot th { border-bottom: 0 !important; border-top: 1px solid var(--tep-line); padding-top: .75em !important; font-weight: 500; }
 .md-typeset .home-table tbody tr:first-child th { border-top: 0; }
-.home-table .yes { color: var(--tep-yes); font-weight: 700; }
+.home-table .yes { color: var(--md-default-fg-color); font-weight: 700; }
 .home-table .no { color: var(--md-default-fg-color--light); }
 .home-table tfoot tr:first-child > * { border-top: 2px solid var(--md-default-fg-color) !important; }
 .md-typeset .home-table small { display: block; font-weight: 400; color: var(--md-default-fg-color--light); opacity: 1; }

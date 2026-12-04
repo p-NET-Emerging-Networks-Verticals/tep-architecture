@@ -1,6 +1,6 @@
-# TEP architecture
+# Telco Exposure & Programmability (TEP)
 
-**TEP (Telco Exposure & Programmability)** exposes a 5G core to applications through
+**TEP** exposes a 5G core to applications through
 standard [CAMARA](https://camaraproject.org/) APIs, without tying those APIs to any one core.
 
 It does this with one contract in the middle, the **TEP API**:

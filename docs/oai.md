@@ -1,6 +1,6 @@
 # OpenAirInterface implementation
 
-[OpenAirInterface](https://openairinterface.org/) CN5G (OAI) is the third core with a TEP element manager. Five of the
+[OpenAirInterface](https://openairinterface.org/) CN5G (OAI) is the third core with a Telco Exposure & Programmability (TEP) element manager. Five of the
 seven CAMARA APIs run on it, Quality-On-Demand included. This page covers what's specific to that core, and
 [which CAMARA APIs OAI can support](#which-camara-apis-oai-can-support). What any core must provide is in
 [Element managers](element-managers.md).

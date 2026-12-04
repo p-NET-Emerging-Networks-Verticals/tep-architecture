@@ -1,7 +1,7 @@
 # The docs site, published to GitHub Pages by .github/workflows/pages.yml.
 # Local preview: pip install -r requirements-docs.txt && mkdocs serve
-site_name: TEP architecture
-site_description: Telco Exposure & Programmability - CAMARA APIs on any 5G core
+site_name: Telco Exposure & Programmability (TEP)
+site_description: Telco Exposure & Programmability (TEP) - CAMARA APIs on any 5G core
 site_url: https://p-net-emerging-networks-verticals.github.io/tep-architecture/
 repo_url: https://github.com/p-NET-Emerging-Networks-Verticals/tep-architecture
 repo_name: tep-architecture

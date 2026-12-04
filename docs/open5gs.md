@@ -1,6 +1,6 @@
 # Open5GS implementation
 
-[Open5GS](https://open5gs.org/) is the first core with a TEP element manager. All seven CAMARA
+[Open5GS](https://open5gs.org/) is the first core with a Telco Exposure & Programmability (TEP) element manager. All seven CAMARA
 APIs run on it. This page covers what's specific to that core. What any core must provide is
 in [Element managers](element-managers.md).
 

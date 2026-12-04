@@ -1,6 +1,6 @@
 # Adding TEP and the CAMARA APIs to an existing Open5GS
 
-This guide adds TEP and the CAMARA APIs to an Open5GS 5G core that already runs in a Kubernetes cluster, however it
+This guide adds Telco Exposure & Programmability (TEP) and the CAMARA APIs to an Open5GS 5G core that already runs in a Kubernetes cluster, however it
 was installed. Nothing in the core is replaced: three charts are installed next to it.
 
 | Chart | What it adds |

@@ -1,6 +1,6 @@
 # The TEP contract
 
-The TEP API is the one interface between the CAMARA services and a 5G core. Its spec,
+The Telco Exposure & Programmability (TEP) API is the one interface between the CAMARA services and a 5G core. Its spec,
 [`tep-api.openapi.yaml`](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi/blob/main/tep-api.openapi.yaml)
 in [tep-openapi](https://github.com/p-NET-Emerging-Networks-Verticals/tep-openapi), is the contract. Every
 element manager serves it, and every client is generated from it. The current version is

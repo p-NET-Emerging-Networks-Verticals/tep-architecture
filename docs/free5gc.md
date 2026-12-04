@@ -1,6 +1,6 @@
 # free5GC implementation
 
-[free5GC](https://free5gc.org/) is the second core with a TEP element manager. Three of the seven CAMARA APIs run on
+[free5GC](https://free5gc.org/) is the second core with a Telco Exposure & Programmability (TEP) element manager. Three of the seven CAMARA APIs run on
 it: Device Reachability Status, Device Roaming Status and Device Location Verification. This page covers what's
 specific to that core, and [which CAMARA APIs free5GC can support](#which-camara-apis-free5gc-can-support), checked
 against its code. What any core must provide is in [Element managers](element-managers.md).

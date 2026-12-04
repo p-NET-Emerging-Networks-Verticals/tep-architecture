@@ -1,6 +1,6 @@
 # Deploying the OAI demo
 
-[oai-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/oai-core-camara) runs TEP end to end on one VM with
+[oai-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/oai-core-camara) runs Telco Exposure & Programmability (TEP) end to end on one VM with
 Docker Compose: the OpenAirInterface 5G core (OAI), its TEP element manager oai-em, and the five CAMARA APIs OAI supports,
 behind one Swagger UI.
 

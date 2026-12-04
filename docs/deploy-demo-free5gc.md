@@ -1,6 +1,6 @@
 # Deploying the free5GC demo
 
-[free5gc-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-core-camara) runs TEP end to end on
+[free5gc-core-camara](https://github.com/p-NET-Emerging-Networks-Verticals/free5gc-core-camara) runs Telco Exposure & Programmability (TEP) end to end on
 one VM with Docker Compose: free5GC v4.3.0, its TEP element manager free5gc-em, and the three CAMARA APIs free5GC
 supports, behind one Swagger UI. It runs on a VM rather than Kubernetes because free5GC's UPF needs the gtp5g kernel
 module, built for the host's own kernel.

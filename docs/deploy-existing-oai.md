@@ -1,6 +1,6 @@
 # Adding TEP and the CAMARA APIs to an existing OAI core
 
-This guide adds TEP and the CAMARA APIs to an OpenAirInterface 5G core (OAI CN5G) you already run. No network function is
+This guide adds Telco Exposure & Programmability (TEP) and the CAMARA APIs to an OpenAirInterface 5G core (OAI CN5G) you already run. No network function is
 replaced: oai-em is added next to them. Quality-On-Demand also needs some settings in the core.
 
 | Component | What it adds |

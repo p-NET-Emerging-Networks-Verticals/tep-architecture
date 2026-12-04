@@ -1,6 +1,6 @@
 # Adding TEP and the CAMARA APIs to an existing free5GC
 
-This guide adds TEP and the CAMARA APIs to a free5GC 5G core you already run. Nothing in the core is replaced:
+This guide adds Telco Exposure & Programmability (TEP) and the CAMARA APIs to a free5GC 5G core you already run. Nothing in the core is replaced:
 free5gc-em is added next to it, and registers with its NRF as an AF, as free5GC's WebUI does.
 
 | Component | What it adds |

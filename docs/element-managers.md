@@ -1,6 +1,6 @@
 # Element managers
 
-An element manager (EM) serves the TEP API for one 5G core. It answers every TEP operation
+An element manager (EM) serves the Telco Exposure & Programmability (TEP) API for one 5G core. It answers every TEP operation
 from that core's own data and network functions. Everything core-specific lives in the EM,
 and nothing core-specific lives anywhere else.
 

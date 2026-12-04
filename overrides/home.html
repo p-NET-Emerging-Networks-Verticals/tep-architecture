@@ -10,7 +10,7 @@
   <section class="home-hero">
     <div class="home-hero__text">
       <h1>CAMARA APIs on any 5G core<span class="home-dot">.</span></h1>
-      <p>TEP puts one API between your applications and the 5G core. Change the core, and the CAMARA APIs on top stay the same.</p>
+      <p><strong>Telco Exposure &amp; Programmability (TEP)</strong> puts one API between your applications and the 5G core. Change the core, and the CAMARA APIs on top stay the same.</p>
       <p class="home-actions">
         <a class="md-button md-button--primary" href="#compare">Choose your core</a>
         <a class="md-button" href="{{ 'overview/' | url }}">How it works</a>
@@ -19,13 +19,14 @@
   </section>
 
   <section class="home-about">
-    <div class="home-rise" aria-hidden="true"><span></span><span></span><span></span></div>
+    <img class="paren paren--open" src="{{ 'assets/parentheses.svg' | url }}" alt="" width="77" height="100">
     <div class="home-about__text">
     <h2>One API between applications and the core</h2>
     <p>A 5G core knows things that applications can use: whether a phone is reachable, which area it is in, or when its number last moved to another SIM. <a href="https://camaraproject.org/">CAMARA</a> defines standard APIs for asking. But every core keeps its answers in its own way, so those APIs would have to be built again for each one.</p>
-    <p>With TEP, they are built once. The CAMARA services call the TEP API and know nothing about the core behind it. Each core has an element manager, which answers the TEP API from that core's own data. To change the core, you deploy another element manager, and the CAMARA services stay as they are.</p>
-    <p>TEP runs on three open source cores today, and has been tested with commercial 5G phones on Open5GS and free5GC.</p>
+    <p>With Telco Exposure &amp; Programmability, they are built once. The CAMARA services call the TEP API and know nothing about the core behind it. Each core has an element manager, which answers the TEP API from that core's own data. To change the core, you deploy another element manager, and the CAMARA services stay as they are.</p>
+    <p>Telco Exposure &amp; Programmability runs on three open source cores today, and has been tested with commercial 5G phones on Open5GS and free5GC.</p>
     </div>
+    <img class="paren paren--close" src="{{ 'assets/parentheses.svg' | url }}" alt="" width="77" height="100">
   </section>
 
   <section class="home-compare">
@@ -64,7 +65,7 @@
   </section>
 
   <section class="home-read">
-    <h2>Understand the architecture</h2>
+    <h2>Understand Telco Exposure &amp; Programmability</h2>
     <ul>
       <li><a href="{{ 'tep-contract/' | url }}">The TEP contract</a><span>What the API offers, and how it's versioned</span></li>
       <li><a href="{{ 'camara-services/' | url }}">CAMARA services</a><span>How a CAMARA request becomes TEP calls</span></li>

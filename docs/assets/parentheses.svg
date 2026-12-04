@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 100" width="77" height="100">
+  <!-- The three parentheses of P-NET's logo -->
+  <path fill="#e84e0e" d="M0 0Q30.75 50 3.7 100H13.1Q37.85 50 10 0Z"/>
+  <path fill="#f07d00" d="M26 0Q56.75 50 29.7 100H39.1Q63.85 50 36 0Z"/>
+  <path fill="#fecc00" d="M52 0Q82.75 50 55.7 100H65.1Q89.85 50 62 0Z"/>
+</svg>
